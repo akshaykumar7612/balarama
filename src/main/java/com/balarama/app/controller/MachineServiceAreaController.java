@@ -19,35 +19,35 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/machine-service-areas")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class MachineServiceAreaController {
 
     private final MachineServiceAreaService service;
 
-    @PostMapping
+    @PostMapping("/machine-service-area")
     public ResponseEntity<ApiResponse<MachineServiceAreaResponse>> create(@Valid @RequestBody MachineServiceAreaRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.create(request)));
     }
 
-    @GetMapping
+    @GetMapping("/machine-service-areas")
     public ResponseEntity<ApiResponse<List<MachineServiceAreaResponse>>> list(
             @RequestParam(value = "machineId", required = false) String machineId,
             @RequestParam(value = "machineServiceAreaId", required = false) String machineServiceAreaId) {
         return ResponseEntity.ok(ApiResponse.success(service.list(machineId, machineServiceAreaId)));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<MachineServiceAreaResponse>> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(service.findById(id)));
+    @GetMapping("/machine-service-area/{machineServiceAreaId}")
+    public ResponseEntity<ApiResponse<MachineServiceAreaResponse>> findById(@PathVariable String machineServiceAreaId) {
+        return ResponseEntity.ok(ApiResponse.success(service.findByMachineServiceAreaId(machineServiceAreaId)));
     }
 
-    @PutMapping
+    @PutMapping("/machine-service-area")
     public ResponseEntity<ApiResponse<MachineServiceAreaResponse>> update(@Valid @RequestBody MachineServiceAreaRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.update(request)));
     }
 
-    @DeleteMapping("/{machineServiceAreaId}")
+    @DeleteMapping("/machine-service-area/{machineServiceAreaId}")
     public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String machineServiceAreaId) {
         service.deleteByMachineServiceAreaId(machineServiceAreaId);
         return ResponseEntity.ok(ApiResponse.success(null));

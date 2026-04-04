@@ -37,20 +37,19 @@ public class PincodeMasterController {
         return ResponseEntity.ok(ApiResponse.success(service.findAll()));
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<PincodeMasterResponse>> findById(@PathVariable Long id) {
-        return ResponseEntity.ok(ApiResponse.success(service.findById(id)));
+    @GetMapping("/{pincode}")
+    public ResponseEntity<ApiResponse<PincodeMasterResponse>> findByPincode(@PathVariable String pincode) {
+        return ResponseEntity.ok(ApiResponse.success(service.findByPincode(pincode)));
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<ApiResponse<PincodeMasterResponse>> update(@PathVariable Long id,
-                                                                      @Valid @RequestBody PincodeMasterRequest request) {
-        return ResponseEntity.ok(ApiResponse.success(service.update(id, request)));
+    @PutMapping
+    public ResponseEntity<ApiResponse<PincodeMasterResponse>> update(@Valid @RequestBody PincodeMasterRequest request) {
+        return ResponseEntity.ok(ApiResponse.success(service.updateByPincode(request.getPincode(), request)));
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
-        service.delete(id);
+    @DeleteMapping("/{pincode}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String pincode) {
+        service.deleteByPincode(pincode);
         return ResponseEntity.ok(ApiResponse.success(null));
     }
 }

@@ -9,7 +9,7 @@ import lombok.Data;
 
 @Data
 public class MachineServiceAreaRequest {
-    @NotBlank
+    // Only needed for update, not create (auto-generated on create)
     private String machineServiceAreaId;
 
     @NotBlank

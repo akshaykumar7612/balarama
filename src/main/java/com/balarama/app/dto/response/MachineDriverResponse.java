@@ -11,7 +11,7 @@ import lombok.Value;
 @Value
 @Builder
 public class MachineDriverResponse {
-    String machineDriverId;
+    String driverId;
     String machineId;
     String machineName;
     DriverType driverType;

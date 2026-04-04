@@ -2,6 +2,7 @@ package com.balarama.app.dto.request;
 
 import com.balarama.app.model.enums.SellerPaymentType;
 
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -11,8 +12,8 @@ import lombok.Data;
 public class SellerPaymentRequest {
     private String sellerPaymentId;
 
-    @NotNull
-    private Long sellerId;
+    @NotBlank
+    private String sellerUsername;
 
     @NotNull
     private SellerPaymentType paymentType;

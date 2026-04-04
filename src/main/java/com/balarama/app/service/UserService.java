@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -54,21 +55,24 @@ public class UserService {
     }
 
     private UserDto convertToDto(User user) {
+        Set<String> roles = user.getRoles() != null
+            ? user.getRoles().stream().map(r -> r.getName().name()).collect(Collectors.toSet())
+            : new java.util.HashSet<>();
         UserDto userDto = new UserDto();
-        userDto.setId(user.getId());
         userDto.setUsername(user.getUsername());
         userDto.setEmail(user.getEmail());
         userDto.setFullName(user.getFullName());
+        userDto.setMobile(user.getMobile());
+        userDto.setRoles(roles);
         return userDto;
     }
 
     private User convertToEntity(UserDto userDto) {
         User user = new User();
-        user.setId(userDto.getId());
         user.setUsername(userDto.getUsername());
         user.setEmail(userDto.getEmail());
         user.setFullName(userDto.getFullName());
-        // In a real application, you would handle password hashing here
+        user.setMobile(userDto.getMobile());
         return user;
     }
     

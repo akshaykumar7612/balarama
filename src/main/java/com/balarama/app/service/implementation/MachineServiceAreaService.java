@@ -10,6 +10,7 @@ import com.balarama.app.repository.MachineServiceAreaRepository;
 import com.balarama.app.repository.PincodeMasterRepository;
 import java.util.Collections;
 import java.util.List;
+import java.util.UUID;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,11 +25,19 @@ public class MachineServiceAreaService {
 
     @Transactional
     public MachineServiceAreaResponse create(MachineServiceAreaRequest request) {
-        ensureUniqueMachineServiceAreaId(request.getMachineServiceAreaId());
         MachineServiceArea serviceArea = new MachineServiceArea();
-        serviceArea.setMachineServiceAreaId(request.getMachineServiceAreaId());
+        // Auto-generate the ID
+        serviceArea.setMachineServiceAreaId("MSA-" + UUID.randomUUID().toString().replaceAll("-", "").substring(0, 8).toUpperCase());
         applyRequest(serviceArea, request);
         return toResponse(repository.save(serviceArea));
+    }
+
+    @Transactional(readOnly = true)
+    public MachineServiceAreaResponse findByMachineServiceAreaId(String machineServiceAreaId) {
+        return repository.findByMachineServiceAreaId(machineServiceAreaId)
+                .map(this::toResponse)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "Machine service area not found for identifier: " + machineServiceAreaId));
     }
 
     @Transactional(readOnly = true)
@@ -107,9 +116,5 @@ public class MachineServiceAreaService {
                 .build();
     }
 
-    private void ensureUniqueMachineServiceAreaId(String machineServiceAreaId) {
-        if (repository.existsByMachineServiceAreaId(machineServiceAreaId)) {
-            throw new IllegalArgumentException("Machine service area already exists for identifier: " + machineServiceAreaId);
-        }
-    }
+
 }

@@ -10,5 +10,5 @@ import com.balarama.app.model.MachineDriver;
 public interface MachineDriverRepository extends JpaRepository<MachineDriver, Long> {
     List<MachineDriver> findByMachine_MachineId(String machineId);
 
-    Optional<MachineDriver> findByMachineDriverId(String machineDriverId);
+    Optional<MachineDriver> findByDriverId(String driverId);
 }

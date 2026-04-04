@@ -24,7 +24,7 @@ public class SellerPaymentService {
 
     @Transactional
     public SellerPaymentResponse create(SellerPaymentRequest request) {
-        User seller = getSeller(request.getSellerId());
+        User seller = getSellerByUsername(request.getSellerUsername());
         SellerPayment payment = new SellerPayment();
         payment.setSeller(seller);
         applyRequest(payment, request);
@@ -53,8 +53,9 @@ public class SellerPaymentService {
             throw new IllegalArgumentException("Seller payment id must be provided for update");
         }
         SellerPayment payment = getBySellerPaymentId(request.getSellerPaymentId());
-        if (request.getSellerId() != null && !request.getSellerId().equals(payment.getSeller().getId())) {
-            payment.setSeller(getSeller(request.getSellerId()));
+        if (request.getSellerUsername() != null && !request.getSellerUsername().isBlank()
+                && !request.getSellerUsername().equals(payment.getSeller().getUsername())) {
+            payment.setSeller(getSellerByUsername(request.getSellerUsername()));
         }
         applyRequest(payment, request);
         return toResponse(repository.save(payment));
@@ -133,12 +134,12 @@ public class SellerPaymentService {
                 .orElseThrow(() -> new IllegalArgumentException("Seller payment not found for id: " + sellerPaymentId));
     }
 
-    private User getSeller(Long sellerId) {
-        if (sellerId == null) {
-            throw new IllegalArgumentException("Seller id must be provided");
+    private User getSellerByUsername(String username) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Seller username must be provided");
         }
-        return userRepository.findById(sellerId)
-                .orElseThrow(() -> new IllegalArgumentException("Seller not found for id: " + sellerId));
+        return userRepository.findByUsername(username.trim())
+                .orElseThrow(() -> new IllegalArgumentException("Seller not found for username: " + username));
     }
 
     private String trimToNull(String value) {
@@ -153,7 +154,7 @@ public class SellerPaymentService {
         User seller = payment.getSeller();
         return SellerPaymentResponse.builder()
                 .sellerPaymentId(payment.getSellerPaymentId())
-                .sellerId(seller.getId())
+                .sellerUsername(seller.getUsername())
                 .sellerName(seller.getFullName())
                 .sellerMobile(seller.getMobile())
                 .paymentType(payment.getPaymentType())

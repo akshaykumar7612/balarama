@@ -35,8 +35,8 @@ public class MachineDriver {
     @JoinColumn(name = "machine_id", nullable = false)
     private MachineRegistry machine;
 
-    @Column(name = "machine_driver_id", nullable = false, unique = true, length = 32)
-    private String machineDriverId;
+    @Column(name = "driver_id", nullable = false, unique = true, length = 32)
+    private String driverId;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "driver_type", nullable = false, length = 10)
@@ -61,8 +61,8 @@ public class MachineDriver {
         OffsetDateTime now = OffsetDateTime.now(IST_ZONE);
         this.createdAt = now;
         this.updatedAt = now;
-        if (this.machineDriverId == null) {
-            this.machineDriverId = generateDriverId();
+        if (this.driverId == null) {
+            this.driverId = generateDriverId();
         }
     }
 

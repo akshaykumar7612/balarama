@@ -1,7 +1,7 @@
 package com.balarama.app.controller;
 
+import com.balarama.app.dto.request.MachineRegistryRequest;
 import com.balarama.app.dto.response.ApiResponse;
-import com.balarama.app.model.MachineRegistry;
 import com.balarama.app.service.implementation.MachineRegistryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -17,9 +17,8 @@ public class MachineRegistryController {
     private MachineRegistryService service;
 
     @PostMapping
-    public ResponseEntity<?> createMachineRegistry(@Valid @RequestBody MachineRegistry machineRegistry) {
-        MachineRegistry created = service.createMachineRegistry(machineRegistry);
-        return ResponseEntity.ok(ApiResponse.success(created));
+    public ResponseEntity<?> createMachineRegistry(@Valid @RequestBody MachineRegistryRequest request) {
+        return ResponseEntity.ok(ApiResponse.success(service.createMachineRegistry(request)));
     }
 
     @GetMapping("/{machineId}")

@@ -102,7 +102,7 @@ public class DroneBookingService {
         booking.setActive(Boolean.TRUE);
     }
 
-    private DroneBookingResponse toResponse(DroneBooking booking) {
+    DroneBookingResponse toResponse(DroneBooking booking) {
         LocalTime endTime = booking.getStartTime().plusMinutes(booking.getDurationMinutes());
         Double sprayAreaInAcres = booking.getSprayAreaInAcres();
         Double sprayAreaInSquareFeet = sprayAreaInAcres == null ? null : sprayAreaInAcres * SQUARE_FEET_PER_ACRE;

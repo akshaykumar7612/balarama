@@ -17,6 +17,9 @@ public class PincodeMasterService {
 
     @Transactional
     public PincodeMasterResponse create(PincodeMasterRequest request) {
+        if (repository.existsByPincode(request.getPincode())) {
+            throw new IllegalArgumentException("Pincode already exists: " + request.getPincode());
+        }
         PincodeMaster master = new PincodeMaster();
         applyRequest(master, request);
         return toResponse(repository.save(master));
@@ -28,20 +31,24 @@ public class PincodeMasterService {
     }
 
     @Transactional(readOnly = true)
-    public PincodeMasterResponse findById(Long id) {
-        return toResponse(getById(id));
+    public PincodeMasterResponse findByPincode(String pincode) {
+        return repository.findByPincode(pincode)
+                .map(this::toResponse)
+                .orElseThrow(() -> new IllegalArgumentException("Pincode not found: " + pincode));
     }
 
     @Transactional
-    public PincodeMasterResponse update(Long id, PincodeMasterRequest request) {
-        PincodeMaster master = getById(id);
+    public PincodeMasterResponse updateByPincode(String pincode, PincodeMasterRequest request) {
+        PincodeMaster master = repository.findByPincode(pincode)
+                .orElseThrow(() -> new IllegalArgumentException("Pincode not found: " + pincode));
         applyRequest(master, request);
         return toResponse(repository.save(master));
     }
 
     @Transactional
-    public void delete(Long id) {
-        PincodeMaster master = getById(id);
+    public void deleteByPincode(String pincode) {
+        PincodeMaster master = repository.findByPincode(pincode)
+                .orElseThrow(() -> new IllegalArgumentException("Pincode not found: " + pincode));
         repository.delete(master);
     }
 
@@ -61,7 +68,6 @@ public class PincodeMasterService {
 
     private PincodeMasterResponse toResponse(PincodeMaster master) {
         return PincodeMasterResponse.builder()
-                .id(master.getId())
                 .pincode(master.getPincode())
                 .district(master.getDistrict())
                 .state(master.getState())

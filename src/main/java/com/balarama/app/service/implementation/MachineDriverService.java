@@ -24,6 +24,12 @@ public class MachineDriverService {
 
     @Transactional
     public MachineDriverResponse create(MachineDriverRequest request) {
+        if (request.getMachineId() == null || request.getMachineId().isBlank()) {
+            throw new IllegalArgumentException("machineId is required");
+        }
+        if (request.getDriverType() == null) {
+            throw new IllegalArgumentException("driverType is required");
+        }
         MachineRegistry machine = getMachineByMachineId(request.getMachineId());
         MachineDriver driver = new MachineDriver();
         driver.setMachine(machine);
@@ -32,8 +38,8 @@ public class MachineDriverService {
     }
 
     @Transactional(readOnly = true)
-    public MachineDriverResponse findByMachineDriverId(String machineDriverId) {
-        return toResponse(getByMachineDriverId(machineDriverId));
+    public MachineDriverResponse findByMachineDriverId(String driverId) {
+        return toResponse(getByDriverId(driverId));
     }
 
     @Transactional(readOnly = true)
@@ -49,7 +55,7 @@ public class MachineDriverService {
 
     @Transactional
     public MachineDriverResponse update(MachineDriverRequest request) {
-        MachineDriver driver = getByMachineDriverId(request.getMachineDriverId());
+        MachineDriver driver = getByDriverId(request.getDriverId());
         MachineRegistry machine = driver.getMachine();
         if (request.getMachineId() != null && !request.getMachineId().isBlank()
                 && !machine.getMachineId().equals(request.getMachineId().trim())) {
@@ -61,18 +67,17 @@ public class MachineDriverService {
     }
 
     @Transactional
-    public void delete(String machineDriverId) {
-        MachineDriver driver = getByMachineDriverId(machineDriverId);
+    public void delete(String driverId) {
+        MachineDriver driver = getByDriverId(driverId);
         repository.delete(driver);
     }
 
-    private MachineDriver getByMachineDriverId(String machineDriverId) {
-        if (machineDriverId == null || machineDriverId.isBlank()) {
-            throw new IllegalArgumentException("Machine driver id must be provided");
+    private MachineDriver getByDriverId(String driverId) {
+        if (driverId == null || driverId.isBlank()) {
+            throw new IllegalArgumentException("Driver id must be provided");
         }
-        return repository.findByMachineDriverId(machineDriverId.trim())
-                .orElseThrow(
-                        () -> new IllegalArgumentException("Machine driver not found for id: " + machineDriverId));
+        return repository.findByDriverId(driverId.trim())
+                .orElseThrow(() -> new IllegalArgumentException("Machine driver not found for id: " + driverId));
     }
 
     private MachineRegistry getMachineByMachineId(String machineId) {
@@ -116,7 +121,7 @@ public class MachineDriverService {
 
     private MachineDriverResponse toResponse(MachineDriver driver) {
         return MachineDriverResponse.builder()
-                .machineDriverId(driver.getMachineDriverId())
+                .driverId(driver.getDriverId())
                 .machineId(driver.getMachine().getMachineId())
                 .machineName(driver.getMachine().getMachineName())
                 .driverType(driver.getDriverType())

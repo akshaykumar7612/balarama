@@ -21,36 +21,36 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/seller-payments")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class SellerPaymentController {
 
     private final SellerPaymentService service;
 
-    @PostMapping
+    @PostMapping("/seller-payment")
     public ResponseEntity<ApiResponse<SellerPaymentResponse>> create(@Valid @RequestBody SellerPaymentRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.create(request)));
     }
 
-    @GetMapping
+    @GetMapping("/seller-payments")
     public ResponseEntity<ApiResponse<List<SellerPaymentResponse>>> list(
             @RequestParam(value = "sellerId", required = false) Long sellerId) {
         return ResponseEntity.ok(ApiResponse.success(service.list(sellerId)));
     }
 
-    @GetMapping("/by-id")
+    @GetMapping("/seller-payment/by-id")
     public ResponseEntity<ApiResponse<SellerPaymentResponse>> findById(
             @RequestParam("sellerPaymentId") String sellerPaymentId) {
         return ResponseEntity.ok(ApiResponse.success(service.findBySellerPaymentId(sellerPaymentId)));
     }
 
-    @PutMapping
+    @PutMapping("/seller-payment")
     public ResponseEntity<ApiResponse<SellerPaymentResponse>> update(
             @Valid @RequestBody SellerPaymentRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.update(request)));
     }
 
-    @DeleteMapping
+    @DeleteMapping("/seller-payment")
     public ResponseEntity<ApiResponse<Void>> delete(@RequestParam("sellerPaymentId") String sellerPaymentId) {
         service.delete(sellerPaymentId);
         return ResponseEntity.ok(ApiResponse.success(null));

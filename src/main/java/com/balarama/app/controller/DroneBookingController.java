@@ -23,18 +23,18 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/drone-bookings")
+@RequestMapping("/api")
 @RequiredArgsConstructor
 public class DroneBookingController {
 
     private final DroneBookingService service;
 
-    @PostMapping
+    @PostMapping("/drone-booking")
     public ResponseEntity<ApiResponse<DroneBookingResponse>> create(@Valid @RequestBody DroneBookingRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.create(request)));
     }
 
-    @GetMapping
+    @GetMapping("/drone-bookings")
     public ResponseEntity<ApiResponse<PagedResponse<DroneBookingResponse>>> list(
             @RequestParam(value = "bookingDate", required = false)
             @DateTimeFormat(pattern = "dd-MM-yyyy")
@@ -45,18 +45,18 @@ public class DroneBookingController {
         return ResponseEntity.ok(ApiResponse.success(service.list(bookingDate, pincode, page, size)));
     }
 
-    @GetMapping("/by-reference")
+    @GetMapping("/drone-booking/by-reference")
     public ResponseEntity<ApiResponse<DroneBookingResponse>> findByReference(
             @RequestParam("bookingReference") String bookingReference) {
         return ResponseEntity.ok(ApiResponse.success(service.findByReference(bookingReference)));
     }
 
-    @PutMapping
+    @PutMapping("/drone-booking")
     public ResponseEntity<ApiResponse<DroneBookingResponse>> update(@Valid @RequestBody DroneBookingRequest request) {
         return ResponseEntity.ok(ApiResponse.success(service.update(request)));
     }
 
-    @DeleteMapping
+    @DeleteMapping("/drone-booking")
     public ResponseEntity<ApiResponse<Void>> delete(
             @RequestParam("bookingReference") String bookingReference) {
         service.delete(bookingReference);

@@ -12,7 +12,6 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class PincodeMasterResponse {
-    private Long id;
     private String pincode;
     private String district;
     private String state;

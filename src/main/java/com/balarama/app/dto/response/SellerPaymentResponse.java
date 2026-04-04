@@ -12,7 +12,7 @@ import lombok.Value;
 @Builder
 public class SellerPaymentResponse {
     String sellerPaymentId;
-    Long sellerId;
+    String sellerUsername;
     String sellerName;
     String sellerMobile;
     SellerPaymentType paymentType;
